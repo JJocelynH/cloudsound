@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+  web:
+    container_name: svelte
+    #we are using our local Dockerfile
+    #which has all configuations for svelte that we need
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules #this is to avoid mounting node_modules
+    ports:
+     - "5173:5173"
+    
+
+    command: ["npm", "run", "dev", "--", "--host"]
+  
+
+volumes:
+    db_data:
